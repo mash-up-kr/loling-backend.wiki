@@ -14,21 +14,21 @@ name | method | endpoint
 
 ### 모든 Bottle 리스트 조회하기
 
-**URI**
+#### URI
 
 GET /api/v1/bottles
 
-**Request**
+#### Request
 
-Header
+##### Header
 
 | Key | Value |
 |-----|-----|
 | Authorization | Basic Z291cm1ldC1jbGllbnQ6c2VjcmV0 |
 
-**Response**
+#### Response
 
-Success
+##### Success
 
 | Key | Type | Info |
 |-----|-----|-----|
@@ -57,7 +57,8 @@ ex)
 ]
 ```
 
-Fail
+##### Fail
+
 | Key | Type | Info |
 |-----|-----|-----|
 | code | int | 상태 코드 |
@@ -71,6 +72,6 @@ ex)
 }
 ```
 
-Fail 이 될 수 있는 경우
-### 401 : UNAUTHORIZED
-### 500 : INTERNAL SERVER ERROR
+##### Fail 이 될 수 있는 경우
+- 401 : UNAUTHORIZED
+- 500 : INTERNAL SERVER ERROR
