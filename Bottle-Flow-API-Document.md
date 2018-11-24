@@ -42,7 +42,7 @@ ex)
 ```json
 [
   {
-    "country": "ㅏㄱ",
+    "country": "Korea, Seoul",
     "timestamp": "18-11-25 01:00:00",
     "emoticon": "🇰🇷😄👍"
   },
