@@ -24,7 +24,9 @@ GET /api/v1/bottles
 
 | Key | Value |
 |-----|-----|
-| Authorization | Basic Z291cm1ldC1jbGllbnQ6c2VjcmV0 |
+| Accept | application/json |
+| Content-Type | application/json |
+| Authorization | Z291cm1ldC1jbGllbnQ6c2VjcmV0 |
 
 #### Response
 
@@ -33,14 +35,14 @@ GET /api/v1/bottles
 | Key | Type | Info |
 |-----|-----|-----|
 | country_and_city | string | 국가와 도시명 |
-| timestamp | string | 타임스템프  |
+| timestamp | string | 타임스템프 |
 | emoticon | string | 이모티콘 |
 
 ex) 
 ```json
 [
   {
-    "country_and_city": "Korea, Seoul",
+    "country": "ㅏㄱ",
     "timestamp": "18-11-25 01:00:00",
     "emoticon": "🇰🇷😄👍"
   },
