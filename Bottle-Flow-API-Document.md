@@ -34,27 +34,55 @@ GET /api/v1/bottles
 
 | Key | Type | Info |
 |-----|-----|-----|
-| country_and_city | string | 국가와 도시명 |
-| timestamp | string | 타임스템프 |
-| emoticon | string | 이모티콘 |
+| id | int | bottle 아이디값 |
+| userId | string | user 고유 아이디값 |
+| messageId | int | message 아이디값 |
+| latitude | double | 위도 |
+| longitude | double | 경도 |
+| country | string | 국가 |
+| city | string | 도시 |
+| weather | string | 날씨코드 |
+| content | string | 이모티콘 콘텐츠 |
+| timestamp | int | 타임스템프 |
 
 ex) 
 ```json
 [
   {
-    "country": "Korea, Seoul",
-    "timestamp": "18-11-25 01:00:00",
-    "emoticon": "🇰🇷😄👍"
+    "id": 1,
+    "userId": "고유한_아이디값",
+    "messages": [
+      {
+        "messageId": 1,
+        "position": {
+          "latitude": 35.123,
+          "longitude": 139.23,
+        },
+        "country": "KR",
+        "city": "Seoul",
+        "weather": "200",
+        "content": "🇰🇷😄👍",
+        "timestamp": 1234567890
+      }
+    ]
   },
   {
-    "country_and_city": "Japan, Osaka",
-    "timestamp": "18-11-26 02:00:00",
-    "emoticon": "🇯🇵😄👍"
-  },
-  {
-    "country_and_city": "China, Beijing",
-    "timestamp": "18-11-27 03:00:00",
-    "emoticon": "🇨🇳😄👍"
+    "id": 2,
+    "userId": "고유한_아이디값",
+    "messages": [
+      {
+        "messageId": 1,
+        "position": {
+          "latitude": 35.123,
+          "longitude": 139.23,
+        },
+        "country": "KR",
+        "city": "Seoul",
+        "weather": "200",
+        "content": "🇰🇷😄👍",
+        "timestamp": 1234567890
+      }
+    ]
   }
 ]
 ```
