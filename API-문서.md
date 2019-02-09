@@ -167,7 +167,7 @@ Content-Type: application/json
   },
   "phoneNumber": "01012341234", // 010-1234-1234
   "password": "my_password",
-  "profileUrl"?: "https://파일경로"
+  "profileImageId"?: 1
 }
 
 [Response: Success.200]
@@ -183,7 +183,12 @@ Content-Type: application/json
   },
   "encryptedPhoneNumber"?: "...",
   "phoneNumber"?: "01012341234", // 010-1234-1234
-  "profileUrl"?: "https://파일경로",
+  "profileImage"?: {
+    "id": 1,
+    "url": "https://파일경로",
+    "filename": "my-profile.png",
+    "extension": ".png"
+  },
   "createdDatetime": "2019-02-09T11:34:11.659Z", // ISO 포맷
   "anonymous": false
 }
