@@ -112,6 +112,29 @@ Content-Type: application/json
 }
 ```
 
+## Users
+### POST /users
+인증된 사용자를 회원가입 합니다.
+
+userId는 5~15 (영문,숫자,0-9)
+비밀번호 8~50 (영문,숫자,0-9)
+휴대폰번호는 -없이 10~11자
+
+```
+[Request]
+POST /users
+Content-Type: application/json
+
+{
+  "userId": "my_unique_id",
+  "name": "나석주",
+  "birthday": "1997.08.31", // YYYY.MM.DD
+  "phoneNumber": "01012341234", // 010-1234-1234
+  "password": "my_password",
+  "profileUrl"?: "https://파일경로"
+}
+```
+
 
 ## Papers
 ### GET /papers/:id
