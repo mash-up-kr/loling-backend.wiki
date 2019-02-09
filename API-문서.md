@@ -158,7 +158,7 @@ POST /users
 Content-Type: application/json
 
 {
-  "userId": "my_unique_id",
+  "id": "my_unique_id",
   "name": "나석주",
   "birthday": {
     "year": 1997,
