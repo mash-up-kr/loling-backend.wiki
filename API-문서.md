@@ -113,6 +113,38 @@ Content-Type: application/json
 ```
 
 ## Users
+### GET /users/check-id?userId=<string>
+UserId 값이 유효한지 확인 합니다.
+
+```
+[Request]
+GET /users/check-id?userId=my_userid_123
+
+[Response: Success.200]
+
+[Response: UserIdDuplicated.409]
+{
+  "code": "user.userIdDuplicated",
+  "message": "이미 가입된 UserId 입니다."
+}
+```
+
+### GET /users/phone-number?phoneNumber=<string>
+휴대폰번호 값이 유효한지 확인 합니다.
+
+```
+[Request]
+GET /users/phone-number?phoneNumber=01012341234
+
+[Response: Success.200]
+
+[Response: UserPhoneNumberDuplicated.409]
+{
+  "code": "user.userPhoneNumberDuplicated",
+  "message": ""
+}
+```
+
 ### POST /users
 인증된 사용자를 회원가입 합니다.
 
@@ -159,7 +191,13 @@ Content-Type: application/json
 [Response: UserIdDuplicated.409]
 {
   "code": "user.userIdDuplicated",
-  "message": "중복된 UserId 값 입니다."
+  "message": "이미 가입된 UserId 입니다."
+}
+
+[Response: UserPhoneNumberDuplicated.409]
+{
+  "code": "user.userPhoneNumberDuplicated",
+  "message": ""
 }
 ```
 
