@@ -149,10 +149,17 @@ Content-Type: application/json
     "month": 8, // 8월
     "day": 31
   },
+  "encryptedPhoneNumber"?: "...",
   "phoneNumber"?: "01012341234", // 010-1234-1234
   "profileUrl"?: "https://파일경로",
   "createdDatetime": "2019-02-09T11:34:11.659Z", // ISO 포맷
   "anonymous": false
+}
+
+[Response: UserIdDuplicated.409]
+{
+  "code": "user.userIdDuplicated",
+  "message": "중복된 UserId 값 입니다."
 }
 ```
 
