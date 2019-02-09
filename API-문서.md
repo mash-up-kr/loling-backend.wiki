@@ -134,7 +134,7 @@ GET /users/check-id?userId=my_userid_123
 
 ```
 [Request]
-GET /users/phone-number?phoneNumber=01012341234
+GET /users/check-phone-number?phoneNumber=01012341234
 
 [Response: Success.200]
 
