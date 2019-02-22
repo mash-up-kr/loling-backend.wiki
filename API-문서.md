@@ -435,6 +435,34 @@ Content-Type: application/json
 }
 ```
 
+### POST /rooms/:id/paper
+방에 페이퍼를 작성합니다.
+
+```
+[Request]
+POST /rooms/3/paper
+Content-Type: application/json
+
+{
+    "data": "문자열로된 아무런 값이나 주시면 됩니다"
+}
+
+[Response: 200.Success]
+Room 정보
+
+[Respinse: 404.페이퍼 id 값 못찾겠음]
+{
+    "code": "room.notFound",
+    "message": "방을 찾을 수 없습니다."
+}
+
+[Response: 403.페이퍼 받는 사람]
+{
+    "code": "room.receiverCannotSee",
+    "message": "페이퍼를 받는 사람은 방에 들어갈 수 없습니다."
+}
+```
+
 
 ## Common
 ### POST /common/files
