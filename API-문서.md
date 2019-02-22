@@ -210,6 +210,60 @@ Content-Type: application/json
 ### GET /rooms
 모든 방을 불러옵니다.
 
+### GET /rooms/:id
+`id` 값에 해당하는 방 정보를 불러옵니다. 페이퍼를 받는자가 GET하면 `receiverRead` 값이 'true'로 업데이트 됩니다.
+
+```
+[Request]
+GET /rooms/3
+Accept: application/json
+
+[Response: 200.Success]
+{
+        "id": 4,
+        "createdAt": "2019-02-22T07:07:33.282Z",
+        "receiverRead": false,
+        "paper": {
+            "id": 3,
+            "name": "페이퍼1",
+            "createdAt": "2019-02-22T07:07:33.297Z",
+            "dueDay": {
+                "year": 2019,
+                "month": 3,
+                "day": 22
+            }
+        },
+        "creator": {
+            "id": 1,
+            "userId": "userId1",
+            "name": "김개똥",
+            "phoneNumber": "01012341234",
+            "birthday": {
+                "year": 1997,
+                "month": 8,
+                "day": 31
+            },
+            "createdAt": "2019-02-17T06:33:32.272Z",
+            "anonymous": false
+        },
+        "receiver": {
+            "id": 2,
+            "userId": "userId2",
+            "name": "하하하",
+            "phoneNumber": "01012341235",
+            "birthday": {
+                "year": 1995,
+                "month": 8,
+                "day": 31
+            },
+            "createdAt": "2019-02-22T06:29:25.652Z",
+            "anonymous": false
+        },
+        "participants": []
+    }
+}
+```
+
 ### POST /rooms
 방을 생성합니다. 방 생성 시에 자동으로 Paper가 생성됩니다.
 
