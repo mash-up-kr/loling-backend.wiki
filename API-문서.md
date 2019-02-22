@@ -353,7 +353,7 @@ Accept: application/json
 ```
 
 ### POST /rooms
-방을 생성합니다. 방 생성 시에 자동으로 Paper가 생성됩니다.
+방을 생성합니다.
 
 ```
 [Request]
