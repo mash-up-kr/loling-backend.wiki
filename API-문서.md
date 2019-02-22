@@ -1,16 +1,6 @@
-# API
+# Loling API
 
-구현할 API를 설계합니다.
-
-## API 사용해보기 (예정)
-[Open API(Swagger)](https://swagger.io/specification/)를 통해 API를 테스트할 수 있도록 도큐먼트를 만들 예정입니다.
-
-이 문서는 API 인터페이스를 토대로 클라이언트 팀에서 작업할 수 있도록 도우는데 초점을 가지고 있습니다.
-
-여기서 기술된 API의 반환값은 최대한 실 API 반환값과 비슷하게 기술하였으나 차이는 존재합니다. 정확한 API의 반환값에 대한 인터페이스는 `src/<기능명>/*.entity.ts` 파일을 참조하시면 편합니다.
-
-
-## Pagination
+## (WIP) Pagination
 반환되는 값이 여러 개인 경우 페이지 처리되어 값이 반환됩니다. 기본 페이지 크기는 `20` 입니다. 최대 `100` 개의 값을 반환할 수 있도록 설계할 예정입니다.
 
 ```
@@ -51,6 +41,8 @@ Http 상태코드가 `2xx`이 아닌 경우, 모든 반환은 예외입니다. �
 
 대부분의 예외는 `4xx`대 코드입니다. 만약 위 인터페이스대로 결과가 반환되지 않거나 `5xx` 오류가 발생하는 경우 **서버 오류** 입니다. 발견 즉시, 리포트 해주시면 모니터링 로그 참고해서 고치겠습니다(...)
 
+입력값이 잘못된 경우에는 다른 포맷이 반환됩니다. 참고해주세요.
+
 ## 인증
 토큰 방식의 인증을 사용하며, 토큰의 형식은 [Json Web Tokens](https://jwt.io/) 입니다.
 
@@ -85,7 +77,19 @@ GET /auth
 Accept: application/json
 
 [Response: Success.200]
-(TODO: 사용자 정보 및 토큰값 반환)
+{
+    "id": 3,
+    "userId": "userId2",
+    "name": "테스트2",
+    "phoneNumber": "01012341234",
+    "birthday": {
+        "year": 1995,
+        "month": 8,
+        "day": 31
+    },
+    "createdAt": "2019-02-22T14:01:32.967Z",
+    "anonymous": false
+}
 ```
 
 ### POST /auth/sign-in
@@ -103,7 +107,20 @@ Content-Type: application/json
 }
 
 [Response: Success.200]
-(TODO: 사용자 정보 및 토큰값 반환)
+{
+    "id": 3,
+    "userId": "userId2",
+    "name": "테스트2",
+    "phoneNumber": "01012341234",
+    "birthday": {
+        "year": 1995,
+        "month": 8,
+        "day": 31
+    },
+    "createdAt": "2019-02-22T14:01:32.967Z",
+    "anonymous": false,
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywidXNlcklkIjoidXNlcklkMiIsImlhdCI6MTU1MDg1MTY2MiwiZXhwIjoxNTUxNzE1NjYyfQ.Wzi4Oz3QwynLH_dvnamES82wvVQJBbvqQm5zN3LX4jU"
+}
 
 [Response: AuthFail.401]
 {
@@ -121,6 +138,7 @@ UserId 값이 유효한지 확인 합니다.
 GET /users/check-id?userId=my_userid_123
 
 [Response: Success.200]
+(EMPTY)
 
 [Response: UserIdDuplicated.409]
 {
@@ -137,11 +155,12 @@ GET /users/check-id?userId=my_userid_123
 GET /users/check-phone-number?phoneNumber=01012341234
 
 [Response: Success.200]
+(EMPTY)
 
 [Response: UserPhoneNumberDuplicated.409]
 {
   "code": "user.userPhoneNumberDuplicated",
-  "message": ""
+  "message": "이미 가입된 휴대폰 번호입니다."
 }
 ```
 
@@ -166,8 +185,7 @@ Content-Type: application/json
     "day": 31
   },
   "phoneNumber": "01012341234", // 010-1234-1234
-  "password": "my_password",
-  "profileImageId"?: 1
+  "password": "my_password"
 }
 
 [Response: Success.200]
@@ -211,10 +229,10 @@ Content-Type: application/json
 모든 방을 불러옵니다.
 
 ### GET /rooms/my-unread-rooms
-나에게온 내가 읽지 않은 방을 모두 불러옵니다.
+나에게 온 내가 읽지 않은 방을 모두 불러옵니다.
 
 ### GET /rooms/:id
-`id` 값에 해당하는 방 정보를 불러옵니다. 페이퍼를 받는자가 GET하면 `receiverRead` 값이 'true'로 업데이트 됩니다.
+`id` 값에 해당하는 방 정보를 불러옵니다. 페이퍼를 받는자가 GET하면 `receiverRead` 값이 'true'로 업데이트 됩니다. 즉, 읽은 상태로 갱신됩니다.
 
 ```
 [Request]
@@ -223,46 +241,113 @@ Accept: application/json
 
 [Response: 200.Success]
 {
-        "id": 4,
-        "createdAt": "2019-02-22T07:07:33.282Z",
-        "receiverRead": false,
-        "paper": {
-            "id": 3,
-            "name": "페이퍼1",
-            "createdAt": "2019-02-22T07:07:33.297Z",
-            "dueDay": {
-                "year": 2019,
-                "month": 3,
-                "day": 22
+    "id": 1,
+    "createdAt": "2019-02-22T14:00:37.256Z",
+    "receiverRead": false,
+    "dueDay": {
+        "year": 2019,
+        "month": 3,
+        "day": 22
+    },
+    "papers": [ // Paper[]
+        {
+            "id": 1,
+            "createdAt": "2019-02-22T14:02:17.903Z",
+            "data": "123",
+            "creator": {
+                "id": 3,
+                "userId": "userId2",
+                "name": "테스트2",
+                "phoneNumber": "01000000003",
+                "birthday": {
+                    "year": 1995,
+                    "month": 8,
+                    "day": 31
+                },
+                "createdAt": "2019-02-22T14:01:32.967Z",
+                "anonymous": false
             }
         },
-        "creator": {
-            "id": 1,
-            "userId": "userId1",
-            "name": "김개똥",
-            "phoneNumber": "01012341234",
-            "birthday": {
-                "year": 1997,
-                "month": 8,
-                "day": 31
-            },
-            "createdAt": "2019-02-17T06:33:32.272Z",
-            "anonymous": false
-        },
-        "receiver": {
+        {
             "id": 2,
-            "userId": "userId2",
-            "name": "하하하",
-            "phoneNumber": "01012341235",
-            "birthday": {
-                "year": 1995,
-                "month": 8,
-                "day": 31
-            },
-            "createdAt": "2019-02-22T06:29:25.652Z",
-            "anonymous": false
+            "createdAt": "2019-02-22T14:03:26.012Z",
+            "data": "123",
+            "creator": {
+                "id": 3,
+                "userId": "userId2",
+                "name": "테스트2",
+                "phoneNumber": "01000000003",
+                "birthday": {
+                    "year": 1995,
+                    "month": 8,
+                    "day": 31
+                },
+                "createdAt": "2019-02-22T14:01:32.967Z",
+                "anonymous": false
+            }
         },
-        "participants": []
+        {
+            "id": 3,
+            "createdAt": "2019-02-22T14:04:35.082Z",
+            "data": "123",
+            "creator": {
+                "id": 3,
+                "userId": "userId2",
+                "name": "테스트2",
+                "phoneNumber": "01000000003",
+                "birthday": {
+                    "year": 1995,
+                    "month": 8,
+                    "day": 31
+                },
+                "createdAt": "2019-02-22T14:01:32.967Z",
+                "anonymous": false
+            }
+        },
+        {
+            "id": 5,
+            "createdAt": "2019-02-22T14:08:14.399Z",
+            "data": "123",
+            "creator": {
+                "id": 3,
+                "userId": "userId2",
+                "name": "테스트2",
+                "phoneNumber": "01000000003",
+                "birthday": {
+                    "year": 1995,
+                    "month": 8,
+                    "day": 31
+                },
+                "createdAt": "2019-02-22T14:01:32.967Z",
+                "anonymous": false
+            }
+        }
+    ],
+    "creator": {
+        "id": 1,
+        "userId": "userId1",
+        "name": "테스트1",
+        "phoneNumber": "01000000001",
+        "birthday": {
+            "year": 1995,
+            "month": 8,
+            "day": 31
+        },
+        "createdAt": "2019-02-22T13:58:11.894Z",
+        "anonymous": false
+    },
+    "receiver": {
+        "id": 2,
+        "userId": null,
+        "name": null,
+        "phoneNumber": null,
+        "birthday": {
+            "year": 1995,
+            "month": 5,
+            "day": 22
+        },
+        "createdAt": "2019-02-22T13:58:58.612Z",
+        "anonymous": true
     }
 }
 ```
@@ -274,28 +359,21 @@ Accept: application/json
 [Request]
 Content-Type: application/json
 
-서비스 가입자에게 생일 페이퍼를 보내는 경우
+<서비스 가입자에게 생일 페이퍼를 보내는 경우>
 {
     "receiverId": 3,
-    "paperName": "누구누구를 위한 생일 페이퍼",
-    "dueDay": {
+    "dueDay": { // 마감 기한
         "year": 2019,
         "month": 11,
         "day": 2
     }
 }
 
-서비스 미가입자에게 생일 페이퍼를 보내는 경우
+<서비스 미가입자에게 생일 페이퍼를 보내는 경우>
 {
     "anonymousReceiver": {
-        "birthday": {
-            "year": 1995,
-            "month": 12,
-            "day": 31
-        },
         "phoneNumber": "01012341234"
     },
-    "paperName": "생일 많이 축하해~~",
     "dueDay": {
         "year": 2019,
         "month": 11,
@@ -304,33 +382,59 @@ Content-Type: application/json
 }
 
 [Response: 200.Success]
-```
-
-### GET /rooms/:id/participants
-
-```
-[Request]
-GET /rooms/5/participants
-
-[Response: 200.Success]
-[
-  User,
-  User,
-  ...
-]
-
-[Response: 404]
 {
-    "code": "room.notFound",
-    "message": "방을 찾을 수 없습니다."
+    "id": 2,
+    "createdAt": "2019-02-22T14:00:37.256Z",
+    "receiverRead": false,
+    "dueDay": {
+        "year": 2019,
+        "month": 3,
+        "day": 22
+    },
+    "papers": [],
+    "creator": {
+        "id": 1,
+        "userId": "userId1",
+        "name": "테스트1",
+        "phoneNumber": "01000000001",
+        "birthday": {
+            "year": 1995,
+            "month": 8,
+            "day": 31
+        },
+        "createdAt": "2019-02-22T13:58:11.894Z",
+        "anonymous": false
+    },
+    "receiver": {
+        "id": 2,
+        "userId": null,
+        "name": null,
+        "phoneNumber": null,
+        "birthday": null,
+        "createdAt": "2019-02-22T13:58:58.612Z",
+        "anonymous": true
+    }
 }
 
-[Response: 403]
+[Response: 406 - 자기 자신한테 방을 만들 때]
 {
-    "code": "room.notParticipated",
-    "message": "방의 참여자가 아닙니다."
+    "code": "room.cannotCreateItself",
+    "message": "자기자신을 대상으로 방을 만들 수 없습니다."
+}
+
+[Response: 404 - 페이퍼를 줄 대상자가 없을 때]
+{
+    "code": "room.receiverNotFound",
+    "message": "방을 만들 대상자를 찾을 수 없습니다"
+}
+
+[Response: 406 - 입력값이 잘못되어 방을 만들 대상자가 유효하지 않을 때]
+{
+    "code": "room.invalidReceiver",
+    "message": "방을 만들 대상자가 유효하지 않습니다."
 }
 ```
+
 
 ## Common
 ### POST /common/files
