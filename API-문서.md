@@ -207,6 +207,9 @@ Content-Type: application/json
 ```
 
 ## Rooms
+### GET /rooms
+모든 방을 불러옵니다.
+
 ### POST /rooms
 방을 생성합니다. 방 생성 시에 자동으로 Paper가 생성됩니다.
 
