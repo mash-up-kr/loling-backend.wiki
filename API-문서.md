@@ -210,6 +210,9 @@ Content-Type: application/json
 ### GET /rooms
 모든 방을 불러옵니다.
 
+### GET /rooms/my-unread-rooms
+나에게온 내가 읽지 않은 방을 모두 불러옵니다.
+
 ### GET /rooms/:id
 `id` 값에 해당하는 방 정보를 불러옵니다. 페이퍼를 받는자가 GET하면 `receiverRead` 값이 'true'로 업데이트 됩니다.
 
