@@ -206,6 +206,38 @@ Content-Type: application/json
 }
 ```
 
+## Rooms
+### POST /rooms
+방을 생성합니다. 방 생성 시에 자동으로 Paper가 생성됩니다.
+
+```
+[Request]
+Content-Type: application/json
+
+서비스 가입자에게 생일 페이퍼를 보내는 경우
+{
+    "receiverId": 3,
+    "paperName": "누구누구를 위한 생일 페이퍼",
+    "dueDay": "2019-02-22T04:04:59.412Z"
+}
+
+서비스 미가입자에게 생일 페이퍼를 보내는 경우
+{
+    "anonymousReceiver": {
+        "birthday": {
+            "year": 1995,
+            "month": 12,
+            "day": 31
+        },
+        "phoneNumber": "01012341234"
+    },
+    "paperName": "생일 많이 축하해~~",
+    "dueDay": "2019-02-22T04:04:59.412Z"
+}
+
+[Response: 200.Success]
+```
+
 
 ## Papers
 ### GET /papers/:id
