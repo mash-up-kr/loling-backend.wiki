@@ -218,7 +218,11 @@ Content-Type: application/json
 {
     "receiverId": 3,
     "paperName": "누구누구를 위한 생일 페이퍼",
-    "dueDay": "2019-02-22T04:04:59.412Z"
+    "dueDay": {
+        "year": 2019,
+        "month": 11,
+        "day": 2
+    }
 }
 
 서비스 미가입자에게 생일 페이퍼를 보내는 경우
@@ -232,7 +236,11 @@ Content-Type: application/json
         "phoneNumber": "01012341234"
     },
     "paperName": "생일 많이 축하해~~",
-    "dueDay": "2019-02-22T04:04:59.412Z"
+    "dueDay": {
+        "year": 2019,
+        "month": 11,
+        "day": 2
+    }
 }
 
 [Response: 200.Success]
