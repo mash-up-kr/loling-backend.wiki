@@ -58,8 +58,8 @@ Http 상태코드가 `2xx`이 아닌 경우, 모든 반환은 예외입니다. �
 사용자를 인증하기 위해 `Authorization` 헤더값이 토큰값을 넣어 주시기 바랍니다.
 
 ```
-Authorization: JWT <토큰값>
-(e.g.) Authorization: JWT abcdefe232323...qwiouiqwoueoq
+Authorization: bearer <토큰값>
+(e.g.) Authorization: bearer abcdefe232323...qwiouiqwoueoq
 ``` 
 
 ### 인증 실패
