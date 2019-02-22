@@ -246,32 +246,31 @@ Content-Type: application/json
 [Response: 200.Success]
 ```
 
-
-## Papers
-### GET /papers/:id
-`id`에 해당하는 Paper를 불러옵니다.
+### GET /rooms/:id/participants
 
 ```
 [Request]
-GET /papers/2
-Accpet: application/json
+GET /rooms/5/participants
 
-[Response: Success.200]
-(TODO: 페이퍼 값 반환)
+[Response: 200.Success]
+[
+  User,
+  User,
+  ...
+]
 
-[Response: NotFound.404]
+[Response: 404]
 {
-    "code": "papers.notFound"
-    "message": "페이퍼를 찾을 수 없습니다."
+    "code": "room.notFound",
+    "message": "방을 찾을 수 없습니다."
 }
 
-[Response: Forbidden.403]
+[Response: 403]
 {
-    "code": "papers.noPermission"
-    "message": "페이퍼를 읽을 권한이 없습니다."
+    "code": "room.notParticipated",
+    "message": "방의 참여자가 아닙니다."
 }
 ```
-
 
 ## Common
 ### POST /common/files
